@@ -241,9 +241,7 @@
       <xacro:intel_realsense_mount prefix="camera" topic="realsense" parent_link="realsense_mountpoint"/>
     </xacro:if>
 
-    <!-- TODO: if value="$(arg as_two_wheels)"-->
     <xacro:unless value="${fixed_wheels}">
-      <xacro:unless value="${as_two_wheels}">
           <ros2_control name="${prefix}husky_hardware" type="system">
             <hardware>
               <xacro:unless value="$(arg use_mujoco)">
@@ -270,6 +268,25 @@
               </xacro:if>
   
             </hardware>
+            <xacro:if value="${as_two_wheels}">
+            <joint name="${prefix}left_wheel_joint">
+              <command_interface name="velocity">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+              </command_interface>
+              <state_interface name="position"/>
+              <state_interface name="velocity"/>
+            </joint>
+            <joint name="${prefix}right_wheel_joint">
+              <command_interface name="velocity">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+              </command_interface>
+              <state_interface name="position"/>
+              <state_interface name="velocity"/>
+            </joint>
+            </xacro:if>
+            <xacro:unless value="${as_two_wheels}">
             <joint name="${prefix}front_left_wheel_joint">
               <command_interface name="velocity">
                 <param name="min">-1</param>
@@ -302,8 +319,8 @@
               <state_interface name="position"/>
               <state_interface name="velocity"/>
             </joint>
+            </xacro:unless>
           </ros2_control>
-      </xacro:unless>
     </xacro:unless>
 
   </xacro:macro>
