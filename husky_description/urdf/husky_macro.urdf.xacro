@@ -264,7 +264,9 @@
                 <plugin>mujoco_ros_hardware/MujocoHardwareInterface</plugin>
                 <param name="robot_type">husky</param>
                 <param name="wheel_diameter">0.3302</param>
+                <param name="max_accel">5.0</param>
                 <param name="max_speed">1.0</param>
+                <param name="io_rate">100.0</param>
               </xacro:if>
   
             </hardware>
