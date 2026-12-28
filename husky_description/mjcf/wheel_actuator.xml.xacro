@@ -4,8 +4,8 @@
 
         <xacro:if value="${as_two_wheels}">
             <actuator>
-                <velocity name="${prefix}left_wheel_joint"  joint="${prefix}left_wheel_joint"  kv="140" forcerange="-500 500" ctrlrange="-10 10"/>
-                <velocity name="${prefix}right_wheel_joint" joint="${prefix}right_wheel_joint" kv="140" forcerange="-500 500" ctrlrange="-10 10"/> 
+                <velocity name="${prefix}left_wheel_joint"  joint="${prefix}left_wheel_joint"  kv="280" forcerange="-500 500" ctrlrange="-10 10"/>
+                <velocity name="${prefix}right_wheel_joint" joint="${prefix}right_wheel_joint" kv="280" forcerange="-500 500" ctrlrange="-10 10"/> 
             </actuator>
 
             <equality>
