@@ -59,7 +59,9 @@
                     <geom class="collision" size="${wheel_radius} ${wheel_length/2}" euler="${M_PI/2} 0 0" type="cylinder"/>
                     <joint name="${prefix}right_wheel_joint" type="hinge" axis="0 1 0" limited="false"/>
                 </body>
-                <!-- TODO: add support wheel for balancing -->
+                <!-- Frictionless supports for balancing -->
+                <geom class="collision" name="${prefix}front_support" type="sphere" size="0.05" pos="${wheelbase/2.0} 0 ${wheel_vertical_offset - wheel_radius + 0.05}" condim="1" priority="1"/>
+                <geom class="collision" name="${prefix}rear_support"  type="sphere" size="0.05" pos="${-wheelbase/2.0} 0 ${wheel_vertical_offset - wheel_radius + 0.05}" condim="1" priority="1"/>
             </xacro:if>
             <xacro:unless value="${as_two_wheels}">
                 <!-- Husky wheel macros -->

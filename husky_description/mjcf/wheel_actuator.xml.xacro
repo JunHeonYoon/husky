@@ -4,8 +4,8 @@
 
         <xacro:if value="${as_two_wheels}">
             <actuator>
-                <velocity name="${prefix}left_wheel_joint"  joint="${prefix}left_wheel_joint"  kv="140" forcerange="-500 500" ctrlrange="-10 10"/>
-                <velocity name="${prefix}right_wheel_joint" joint="${prefix}right_wheel_joint" kv="140" forcerange="-500 500" ctrlrange="-10 10"/> 
+                <velocity name="${prefix}left_wheel_joint"  joint="${prefix}left_wheel_joint"  kv="280" forcerange="-500 500" ctrlrange="-10 10"/>
+                <velocity name="${prefix}right_wheel_joint" joint="${prefix}right_wheel_joint" kv="280" forcerange="-500 500" ctrlrange="-10 10"/> 
             </actuator>
 
             <equality>
@@ -14,7 +14,7 @@
                     joint2="${prefix}front_left_wheel_dummy_joint"
                     polycoef="0 1 0 0 0"/>
 
-                <joint name="${prefix}left_wheels_gear1"
+                <joint name="${prefix}left_wheels_gear2"
                     joint1="${prefix}left_wheel_joint"
                     joint2="${prefix}rear_left_wheel_dummy_joint"
                     polycoef="0 1 0 0 0"/>
@@ -24,7 +24,7 @@
                     joint2="${prefix}front_right_wheel_dummy_joint"
                     polycoef="0 1 0 0 0"/>
 
-                <joint name="${prefix}right_wheels_gear1"
+                <joint name="${prefix}right_wheels_gear2"
                     joint1="${prefix}right_wheel_joint"
                     joint2="${prefix}rear_right_wheel_dummy_joint"
                     polycoef="0 1 0 0 0"/>
